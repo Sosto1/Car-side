@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car‑side — akceptační testy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="test-app.css">
+</head>
+<body>
+
+<header class="ta-top">
+  <div class="ta-brand">
+    <span class="mark">Car<span>‑</span>side</span>
+    <span class="ta-sub">Akceptační testy podle use case diagramů · aplikace v1.0.0</span>
+  </div>
+  <div class="ta-actions">
+    <label class="ta-speed">
+      <span>Tempo</span>
+      <select id="speed">
+        <option value="0">Rychle</option>
+        <option value="350">Pomalu (sledovat)</option>
+      </select>
+    </label>
+    <button class="btn line" id="stopBtn" type="button" disabled>■ Zastavit</button>
+    <button class="btn confirm" id="runAllBtn" type="button">▶ Spustit automatické testy</button>
+  </div>
+</header>
+
+<main class="ta-page">
+  <div id="fileWarning" class="ta-warning hidden">
+    <b>Testovací aplikace je otevřená přímo ze souboru.</b>
+    Prohlížeč pak testům nedovolí ovládat aplikaci v rámečku. Spusťte ji přes lokální server:
+    <code>python tests/test-app/serve.py</code> (otevře <code>http://127.0.0.1:8001/tests/test-app/</code>).
+  </div>
+
+  <section class="ta-intro">
+    <p>
+      Každý test ověřuje jeden scénář případu užití. <b>Automatické testy</b> ovládají skutečnou aplikaci
+      (<code>src/index.html</code>) v náhledu vpravo stejně jako uživatel: klikají, vyplňují formuláře a kontrolují,
+      co se zobrazí. Před každým testem se načtou čistá testovací data. <b>Ruční testy</b> pokrývají případy užití,
+      které verze 1.0.0 ještě neumí — ověřují se podle kroků a vyhodnocují v odškrtávacím formuláři na konci stránky.
+      Popis všech scénářů je v <code>tests/akceptacni_testy.md</code>.
+    </p>
+  </section>
+
+  <section class="ta-summary" id="summary" aria-live="polite"></section>
+
+  <div class="ta-layout">
+    <div class="ta-tests" id="diagramList"></div>
+
+    <aside class="ta-preview">
+      <div class="ta-preview-card">
+        <div class="ta-preview-head">
+          <h2>Testovaná aplikace</h2>
+          <span class="ta-preview-state" id="previewState">připraveno</span>
+        </div>
+        <div class="ta-frame-wrap" id="frameWrap">
+          <iframe id="appFrame" title="Testovaná aplikace Car-side" src="about:blank"></iframe>
+        </div>
+        <div class="ta-current" id="currentStep">Spusťte test — průběh uvidíte zde.</div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="ta-checklist" id="checklist">
+    <div class="ck-head">
+      <div>
+        <h2>Odškrtávací formulář akceptace</h2>
+        <p class="sub">Výsledky automatických testů se doplní samy (lze je přepsat). Ruční testy vyhodnoťte podle scénářů. Formulář se ukládá v tomto prohlížeči.</p>
+      </div>
+      <div class="ck-actions">
+        <button class="btn line small" type="button" id="ckPrefill">Převzít výsledky automatických testů</button>
+        <button class="btn line small" type="button" id="ckExport">Exportovat (.md)</button>
+        <button class="btn line small" type="button" id="ckPrint">Tisk / PDF</button>
+        <button class="btn reject small" type="button" id="ckClear">Vymazat formulář</button>
+      </div>
+    </div>
+
+    <div class="ck-meta">
+      <label>Tester <input type="text" id="ckTester" placeholder="Jméno a příjmení"></label>
+      <label>Datum testu <input type="date" id="ckDate"></label>
+      <label>Verze aplikace <input type="text" id="ckVersion" value="1.0.0"></label>
+      <label>Prohlížeč / OS <input type="text" id="ckBrowser"></label>
+    </div>
+
+    <div class="ck-table-wrap">
+      <table class="ck-table">
+        <thead>
+          <tr><th>ID</th><th>Akceptační test</th><th>Typ</th><th>Implementace</th><th>Výsledek</th><th>Poznámka</th></tr>
+        </thead>
+        <tbody id="ckBody"></tbody>
+      </table>
+    </div>
+
+    <div class="ck-foot">
+      <div class="ck-totals" id="ckTotals"></div>
+      <label class="ck-verdict">Závěr akceptace
+        <select id="ckVerdict">
+          <option value="">— vyberte —</option>
+          <option value="accepted">Akceptováno</option>
+          <option value="accepted-with-issues">Akceptováno s výhradami</option>
+          <option value="rejected">Neakceptováno</option>
+        </select>
+      </label>
+      <label class="ck-notes">Výhrady a poznámky<textarea id="ckNotes" rows="3" placeholder="Např. odchylky od use case diagramů, které je potřeba dořešit…"></textarea></label>
+      <div class="ck-sign">
+        <div><span></span>Podpis testera</div>
+        <div><span></span>Podpis zadavatele / vedoucího týmu</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../src/mock-data.js"></script>
+<script src="harness.js"></script>
+<script src="testcases.js"></script>
+<script src="runner.js"></script>
+</body>
+</html>
